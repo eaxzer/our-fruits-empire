@@ -1,0 +1,216 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: large;
+    background-color: #F0ECE4;
+    color: #2B1B17;
+}
+
+header {
+    background-color: #B2DFDB;
+    border-radius: 10px;
+    border: 1px solid #F5F5F5;
+}
+
+.head {
+    display: grid;
+    grid-template-columns: .2fr 1fr;
+    grid-template-rows: auto;
+}
+
+.logo {
+    width: 120px;
+    height: auto;
+    margin: 10px;
+    border-radius: 25%;
+    border: 1px solid #2B1B17;
+}
+
+.images-container {
+    width: 100%;
+    overflow-x: auto;
+    display: flex;
+    gap: 2em;
+    padding: 20px;
+    anchor-name: --container;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+}
+
+.images-container::-webkit-scrollbar {
+    display: none;
+}
+
+.images-container::scroll-button(right),
+.images-container::scroll-button(left) {
+    content: '>';
+    border: none;
+    font-family: Arial;
+    font-size: 3rem;
+    background-color: #0B2E13;
+    color: #F5F5F5;
+    cursor: pointer;
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+    padding-bottom: .1rem;
+    position: fixed;
+    position-anchor: --container;
+    position-area: right center;
+    translate: 15%;
+}
+
+.images-container::scroll-button(right):hover,
+.images-container::scroll-button(left):hover {
+    opacity: 0.8;
+    background-color: #1B5E20;
+}
+
+.images-container::scroll-button(left) {
+    content: '<';
+    translate: -15%;
+    position-anchor: --container;
+    position-area: left center;
+}
+
+.images-container::scroll-button(right):disabled,
+.images-container::scroll-button(left):disabled {
+    opacity: 0.5;
+    cursor: auto;
+}
+
+.harvest-img {
+    scroll-snap-align: start;
+    flex: 0 0 20em;
+    height: 30em;
+    padding: 10px;
+    border: 2px solid #F5F5F5;
+    border-radius: 1em;
+    text-align: center;
+    align-items: center;
+    aspect-ratio: 5/3;
+}
+
+@media (max-width: 500px) {
+    .harvest-img {
+        flex: 0 0 100%;
+    }
+}
+
+.head-main {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    padding-right: 20px;
+}
+
+.navigation {
+    background-color: #A5D6A7;
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px 10px;
+    border: 1px solid #F5F5F5;
+    border-radius: 10px;
+}
+
+.navigation li {
+    list-style: none;
+    padding: 0 15px 0 15px;
+}
+
+.navigation li a {
+    text-decoration: none;
+    color: #2B1B17;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.navigation li a:hover {
+    color: #1B5E20;
+}
+
+.nav-1 {
+    margin-right: auto;
+}
+
+.head-main h1 {
+    padding: 0;
+    font-size: 50px;
+}
+
+section {
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1,
+h2 {
+    color: #C9A227;
+    -webkit-text-stroke: 1px #2B1B17;
+    font-size: xx-large;
+    padding-bottom: 10px;
+    padding-top: 10px;
+}
+
+h2 {
+    text-align: center;
+}
+
+#harvest p {
+    padding: 10px 10px;
+}
+
+#contacts {
+    border: none;
+    border-radius: 5px;
+    padding: 15px;
+    background-color: #B2DFDB;
+    display: grid;
+    grid-template-columns: 75% 25%;
+    text-align: center;
+}
+
+.contact-two {
+    border-left: 2px dashed #0B2E13;
+}
+
+.contact-two p {
+    text-align: left;
+    padding-left: 15px;
+}
+
+.formbutton {
+    padding: 30px;
+}
+
+.btn {
+    justify-content: center;
+    padding: 8px;
+    margin-top: 12px;
+    background-color: #C9A227;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #1B5E20;
+    color: #F5F5F5;
+}
+
+footer {
+    background-color: #0B2E13;
+    color: #A5D6A7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 20px;
+}

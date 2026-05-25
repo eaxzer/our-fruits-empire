@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Order Details </title>
+    <style>
+        body {
+            background-color: #0D3B1B;
+        }
+
+        #name,
+        #number,
+        #email,
+        #address,
+        #quantity {
+            background-color: #F5F5F5;
+            color: #1B5E20;
+            border-color: #C9A227;
+            padding: 4px;
+            width: 100%;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        label {
+            font-size: larger;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            padding-right: 5px;
+        }
+
+        .myform {
+            color: #F5F5F5;
+        }
+
+        fieldset {
+            background-color: #5fa163;
+            width: 1000px;
+            margin: auto;
+            border-color: #F5F5F5;
+            border-radius: 10px;
+            border-width: 5px;
+
+        }
+
+        legend {
+            text-align: center;
+            background-color: #C9A227;
+            padding: 40px;
+            border-radius: 40px;
+            border: 5px solid;
+            border-color: #F5F5F5;
+        }
+
+        #btn {
+            background-color: #C9A227;
+            color: #1B5E20;
+            border: none;
+            border-radius: 10px;
+            margin: 10px 0 10px 0;
+            width: 100%;
+            height: 40px;
+            padding: 5px;
+            font-size: larger;
+            transition: 0.3s ease;
+        }
+
+        #btn:hover {
+            background-color: #1B5E20;
+            color: #C9A227;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            width: 32px;
+            height: 22px;
+            accent-color: #C9A227;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="checkout.html" class="myform">
+        <fieldset>
+            <legend>
+                <h2> PLACE YOUR ORDER! </h2>
+            </legend>
+            <label for="name">Name :</label> <br>
+            <input type="text" id="name" placeholder="Your Name" required> <br><br>
+            <label for="number">Phone Number :</label> <br>
+            <input type="text" id="number" placeholder="Your Phone Number" required> <br><br>
+            <label for="email">Email :</label> <br>
+            <input type="email" id="email" placeholder="abc@gmail.com" required> <br><br>
+            <label for="address">Address :</label> <br>
+            <input type="text" id="address" placeholder="Your Address" required> <br><br>
+            <label for="fruit"> Which fruit/s do you want to purchase? </label> <br>
+            <input type="checkbox"> <img src="mango.png" width="25"> Mango -Rs 70/kg<br>
+            <input type="checkbox"> <img src="watermelon.png" width="25"> Watermelon -Rs 65/kg<br>
+            <input type="checkbox"> <img src="strawberry.png" width="25"> Strawberry -Rs 425/kg<br>
+            <input type="checkbox"> <img src="pineapple.png" width="25"> Pineapple -Rs 140/piece<br>
+            <input type="checkbox"> <img src="lychee.png" width="25"> Lychee -Rs 300/kg<br>
+            <input type="checkbox"> <img src="banana.png" width="25"> Banana -Rs 180/dozen<br>
+            <input type="checkbox"> <img src="apple.png" width="25"> Apple -Rs 300/kg<br>
+            <input type="checkbox"> <img src="orange.png" width="25"> Orange -Rs 110/kg<br>
+            <input type="checkbox"> <img src="grapes.png" width="25"> Grapes -Rs 195/kg<br>
+            <input type="checkbox"> <img src="pomegranate.png" width="25"> Pomegranate -Rs 300/kg<br><br>
+            <label for="quantity"> Quantity :</label>
+            <input type="number" id="quantity" placeholder="How many?" required> <br><br>
+            <button type="submit" id="btn"> Submit</button>
+        </fieldset>
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title> Our Fruits Empire </title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: medium;
+            background-color: #F0ECE4;
+            color: #2B1B17;
+        }
+
+        header {
+            background-color: #B2DFDB;
+        }
+
+        section {
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-one,
+        #fruits,
+        #benefits,
+        #deals,
+        #calendar,
+        #message,
+        .section-four {
+            background-color: #E8E2D8;
+            border: none;
+            border-radius: 5px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        #deals li {
+            text-align: left;
+            padding-left: 5px;
+            list-style: none;
+        }
+
+        .section-four {
+            background-color: #B2DFDB;
+        }
+
+        h2 {
+            color: #C9A227;
+            -webkit-text-stroke: 1px #2B1B17;
+            font-size: xx-large;
+            padding-bottom: 10px;
+            padding-top: 10px;
+        }
+
+        footer {
+            background-color: #0B2E13;
+            color: #A5D6A7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 20px;
+        }
+
+        img {
+            border-radius: 50px;
+            border: 2px solid #0B2E13;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .img-msg {
+            width: 550px;
+            height: 400px;
+        }
+
+        .main {
+            display: grid;
+            grid-template-columns: .5fr 1fr;
+        }
+
+        .main-one {
+            display: flex;
+            justify-content: flex-start;
+            padding: 5px;
+        }
+
+        .main-two {
+            text-align: right;
+            padding: 10px;
+            font-size: 50px;
+            color: #2B1B17;
+            -webkit-text-stroke: 1px #C9A227;
+        }
+
+        nav {
+            display: flex;
+            padding: 10px 0 10px 0;
+            border: 1px solid #F5F5F5;
+            border-radius: 10px;
+        }
+
+        .nav1-1 {
+            margin-right: auto;
+        }
+
+        .nav1-2 {
+            padding: 10px 161px 10px 161px;
+        }
+
+        nav a {
+            font-size: large;
+            border: 1px solid #F5F5F5;
+            border-radius: 3px;
+            color: #263238;
+            padding: 10px 30px 10px 30px;
+            background-color: #A5D6A7;
+            text-decoration: none;
+            transition: 0.3s ease;
+            white-space: nowrap;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+            background-color: #C9A227;
+        }
+
+        nav li {
+            list-style: none;
+        }
+
+        #intro {
+            display: grid;
+            grid-template-columns: 86% 14%;
+        }
+
+        .intro-one,
+        .intro-two {
+
+            padding: 5px;
+        }
+
+        #benefits li {
+            padding: 5px;
+            margin: 5px;
+            list-style: none;
+        }
+
+        table {
+            border: 4px solid #2B1B17;
+            border-radius: 10px;
+            padding: 5px;
+            margin-top: 10px;
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #B2DFDB;
+        }
+
+        th {
+            border: 3px solid #4D1919;
+            padding: 10px;
+            text-align: center;
+            background-color: #A5D6A7;
+        }
+
+        td {
+            border: 3px solid #4D1919;
+            padding: 3px;
+            text-align: center;
+            font-size: large;
+        }
+
+        #fruits a {
+            text-decoration: none;
+        }
+
+        #fruits a:hover {
+            opacity: 0.8;
+            color: #4D1919;
+        }
+
+        #calendar {
+            background-color: #A5D6A7;
+        }
+
+        #calendar h2 {
+            color: #2B1B17;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            text-align: center;
+        }
+
+        .deals-calendar {
+            display: grid;
+            grid-template-columns: 1fr minmax(50px, 350px);
+            grid-template-rows: auto;
+        }
+
+        .main-calendar {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(150px, 350px));
+            gap: 10px;
+            text-align: center;
+            padding: 8px;
+        }
+
+        @media (max-width:600px) {
+            .main-calendar {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(2, 300px);
+                padding: 8px;
+            }
+        }
+
+        .calendars h3,
+        .calendars h4,
+        .calendars p {
+            padding: 8px;
+        }
+
+        .calendars {
+            background-color: #BC8F7C;
+            border: 5px solid #0B2E13;
+            border-radius: 2px;
+        }
+
+        .msg {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        #contact {
+            display: grid;
+            grid-template-columns: 75% 25%;
+        }
+
+        .contact-two {
+            border-left: 2px dashed #0B2E13;
+        }
+
+        .contact-two p {
+            text-align: left;
+            padding-left: 15px;
+        }
+
+        .formbutton {
+            padding: 30px;
+        }
+
+        .btn {
+            justify-content: center;
+            padding: 8px;
+            margin-top: 12px;
+            background-color: #C9A227;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #1B5E20;
+            color: #F5F5F5;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="main">
+            <div class="main-one">
+                <img src="OurFruitsEmpire.png" width="200px" alt="Logo of Our Fruits Empire" class="img-main">
+            </div>
+            <div class="main-two">
+                <h1> Our Fruits Empire </h1>
+                <p> Freshness from Farm to Nation... </p>
+            </div>
+        </div>
+        <div class="navigation">
+            <nav>
+                <li class="nav1-1"><a href="#intro" class="nav1-2">Introduction</a></li>
+                <li><a href="#fruits">How We Harvest</a></li>
+                <li><a href="#benefits">Why Choose Us</a></li>
+                <li><a href="#deals">Latest Deals</a></li>
+                <li><a href="#calendar">Ongoing Events</a></li>
+                <li><a href="#message">Chairman's Message</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </nav>
+        </div>
+    </header>
+    <section class="section-one">
+        <div id="intro">
+            <div class="intro-one">
+                <h2> Introduction </h2>
+                <p> Welcome to our world of fresh and flavorful fruits. We bring you nature’s finest harvest—carefully
+                    selected to deliver freshness, taste, and nourishment in every bite.<br>
+                    Established in 1998 A.D., Our Fruits Empire began with a simple dream—to deliver nature’s freshest
+                    harvests
+                    directly to homes and communities. From humble beginnings to growing partnerships with trusted
+                    farmers
+                    and international suppliers, we remain committed to quality, freshness, and customer
+                    satisfaction.<br>
+                    Our mission is to provide high-quality, fresh fruits that promote a healthy and balanced lifestyle.
+                    We
+                    are committed to delivering natural goodness while supporting freshness, quality, and customer
+                    satisfaction in every order. <br>
+                    Step into a place where freshness meets flavor. Our fruits are carefully selected from trusted
+                    sources
+                    to ensure the highest quality and taste. Whether you seek a refreshing snack or a healthy addition
+                    to
+                    your meals, we are here to bring the richness of nature straight to you. </p>
+            </div>
+            <div class="intro-two">
+                <img src="28yrs.png" width="200px" alt="28 Years of Freshness and Quality" class="img-intro">
+            </div>
+        </div>
+    </section>
+    <section class="section-two">
+        <div id="fruits">
+            <h2> Different Fruits We Harvest 🍎🍊 </h2>
+            <p> Our orchards and partner farms bring forth a colorful variety of fruits throughout the year. Some arrive
+                with the rhythm of the seasons, ripening under the perfect sun and rain, while others are available
+                year-round to ensure freshness whenever you need it. Below is a selection of the seasonal and
+                non-seasonal fruits we proudly harvest and offer. </p>
+            <table border="1">
+                <tr>
+                    <th> Seasonal Fruits </th>
+                    <th> Non-Seasonal Fruits </th>
+                </tr>
+                <tr>
+                    <td> <a href="mango.html"> Mango </a> </td>
+                    <td> <a href="banana.html"> Banana </a> </td>
+                </tr>
+                <tr>
+                    <td> <a href="watermelon.html"> Watermelon </a> </td>
+                    <td> <a href="apple.html"> Apple </a> </td>
+                </tr>
+                <tr>
+                    <td> <a href="strawberry.html"> Strawberry </a> </td>
+                    <td> <a href="orange.html"> Orange </a> </td>
+                </tr>
+                <tr>
+                    <td> <a href="pineapple.html"> Pineapple </a> </td>
+                    <td> <a href="grapes.html"> Grapes </a> </td>
+                </tr>
+            </table>
+        </div>
+        <div id="benefits">
+            <h2> Why Choose Our Fruits Empire? </h2>
+            <p> At Fruits Empire, we believe that every fruit should carry the freshness of nature and the care of
+                thoughtful harvest. Our fruits are carefully selected to ensure rich flavor, high nutritional value, and
+                natural goodness in every bite. Whether seasonal delights picked at their peak or fruits available
+                throughout the year, we strive to bring you produce that supports a healthy lifestyle while delivering
+                the vibrant taste of nature’s garden. </p>
+            <h2 style="padding: 5px 10px; text-align: center;"> Nutritional Benefits of Our Fruits </h2>
+            <table border="1">
+                <tr>
+                    <th>Category</th>
+                    <th>Fruit</th>
+                    <th>Main Vitamin</th>
+                    <th>Benefits</th>
+                </tr>
+                <tr>
+                    <td rowspan="4">Seasonal Fruits</td>
+                    <td>Mango</td>
+                    <td>Vitamin A</td>
+                    <td style="text-align: left;">
+                        <ul>
+                            <li>🡺 Supports good eyesight</li>
+                            <li>🡺 Strengthens the immune system</li>
+                            <li>🡺 Promotes healthy skin and tissue growth</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Watermelon</td>
+                    <td>Vitamin C</td>
+                    <td style="text-align: left;">
+                        <ul>
+                            <li>🡺 Keeps the body hydrated</li>
+                            <li>🡺 Supports kidney function</li>
+                            <li>🡺 Helps refresh the body during hot weather</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Strawberry</td>
+                    <td>Vitamin C</td>
+                    <td style="text-align: left;">
+                        <ul>
+                            <li>🡺 Immunity</li>
+                            <li>🡺 Supports collagen production for skin elasticity</li>
+                            <li>🡺 Helps protect cells from damage</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Pineapple</td>
+                    <td>Vitamin C</td>
+                    <td style="text-align: left;">
+                        <ul>
+                            <li>🡺 Aids digestion through natural enzymes</li>
+                            <li>🡺 Reduces inflammation</li>
+                            <li>🡺 Supports faster recovery from muscle fatigue</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4"> Non-Seasonal Fruits</td>
+                    <td>Banana</td>
+                    <td>Vitamin B6</td>
+                    <td style="text-align: left;">
+                        <ul>
+                            <li>🡺 Provides quick energy</li>
+                            <li>🡺 Supports brain function</li>
+                            <li>🡺 Helps regulate mood and nerve activity</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Apple</td>
+                    <td>Vitamin C</td>
+                    <td style="text-align: left;">
+                        <ul>
+                            <li>🡺 Supports heart health</li>
+                            <li>🡺 Improves digestion with fiber content</li>
+                            <li>🡺 Helps maintain healthy cholesterol levels</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Orange</td>
+                    <td>Vitamin C</td>
+                    <td style="text-align: left;">
+                        <ul>
+                            <li>🡺 Strengthens immunity</li>
+                            <li>🡺 Promotes healthy skin</li>
+                            <li>🡺 Helps the body absorb iron more efficiently</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Grapes</td>
+                    <td>Vitamin K</td>
+                    <td style="text-align: left;">
+                        <ul>
+                            <li>🡺 Supports bone strength</li>
+                            <li>🡺 Improves blood clotting function</li>
+                            <li>🡺 Helps maintain cardiovascular health</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="deals-calendar">
+            <div id="deals">
+                <h2> Latest National & International Partnerships and Deals </h2>
+                <ul>
+                    <li>🡺 Secured an international supply partnership valued at $120,000 annually to ensure steady
+                        import
+                        of
+                        premium seasonal fruits for global customers.</li>
+                    <li>🡺 Invested $85,000 in improving national distribution networks to provide faster delivery
+                        services
+                        across major cities and rural markets.</li>
+                    <li>🡺 Introduced strict quality control and inspection programs costing $45,000 to guarantee that
+                        only
+                        the
+                        freshest and healthiest fruits reach customers.</li>
+                    <li>🡺 Signed sustainable farming agreements worth $60,000 with eco-friendly agricultural partners
+                        committed to responsible harvest practices.</li>
+                    <li>🡺 Launched seasonal promotional campaigns offering up to 25% discount deals during peak harvest
+                        periods to support customer affordability.</li>
+                    <li>🡺 Collaborated with local farmers’ cooperatives through a $40,000 community development
+                        partnership to
+                        support rural agriculture and fair trade practices.</li>
+                    <li>🡺 Upgraded cold storage and transportation systems with an investment of $95,000 to preserve
+                        fruit
+                        freshness during long-distance shipping.</li>
+                    <li>🡺 Expanded export and import operations through new trade agreements valued at $150,000,
+                        introducing
+                        new exotic fruit varieties to domestic and international markets.</li>
+                </ul>
+                <p> We continue to expand our reach across borders and local markets by forming meaningful
+                    partnerships
+                    with
+                    trusted growers and distributors. These collaborations help us deliver fresher fruits, better
+                    pricing,
+                    and wider accessibility to our valued customers around the world. </p>
+            </div>
+            <div id="calendar">
+                <h2> Calendar Events </h2>
+                <div class="main-calendar">
+                    <div class="calendars">
+                        <h3>Ongoing Event</h3>
+                        <h4>🍍 Pineapple Season</h4>
+                        <p>March to April</p>
+                        <p><i>10% off pre-orders (10 AM – 4 PM).</i></p>
+                    </div>
+                    <div class="calendars">
+                        <h3>Upcoming Event</h3>
+                        <h4>🥭 Mango Season</h4>
+                        <p>May to July</p>
+                        <p><i>Early bird 15% discount vouchers available.</i></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section-three">
+        <div id="message">
+            <div class="msg">
+                <div class="msg-one">
+                    <img src="chairman.png" alt="Chairman of Our Fruits Empire, Bikram Rai" class="img-msg"
+                        style="margin-bottom: 15px;">
+                </div>
+                <div class="msg-two">
+                    <h2 style="padding-bottom: 25px;"> Message from the Chairman </h2>
+                    <p> Our greatest joy lies not only in the growth of our enterprise, but in the smiles of families
+                        who trust us to bring freshness to their tables. Every fruit we deliver carries the dedication
+                        of hardworking farmers and the promise of better living standards for our communities. Through
+                        continuous improvement, ethical sourcing, and strong partnerships, we strive to maintain the
+                        highest standards of quality while expanding our reach both locally and internationally.<br>
+                        Since our establishment in 1998, we have walked a path guided by integrity, perseverance, and a
+                        deep respect for nature’s gifts. Each step forward has been shaped by the trust of our customers
+                        and the unwavering commitment of those who work behind the scenes—from the fields where fruits
+                        are nurtured to the hands that ensure their safe delivery. We believe that true success is not
+                        measured only by growth, but by the positive impact we create in the lives of people and the
+                        communities we serve.<br>
+                        We remain deeply committed to sustainability, excellence in service, and the belief that
+                        nature’s goodness should be shared by all. As we look toward the future, we continue to embrace
+                        innovation while holding firmly to the values that define us. Thank you for supporting our
+                        mission and for allowing us to be part of your daily life. We look forward to serving you with
+                        integrity, care, and unwavering dedication to freshness and quality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="section-four">
+        <div id="contact">
+            <div class="contact-one">
+                <h2> Contact & Order Your Fresh Fruits </h2>
+                <p> We make ordering fresh fruits simple and convenient. Reach out to us to place orders, ask questions,
+                    or
+                    learn more about our products and delivery services. Our team is always ready to assist you in
+                    bringing
+                    fresh harvests to your home. </p>
+                <a href="order.html" class="formbutton">
+                    <button class="btn">
+                        <h3>ORDER HERE!</h3>
+                    </button>
+                </a>
+            </div>
+            <div class="contact-two">
+                <h4>Contact Information:</h4>
+                <p>
+                    📍 Location: Kathmandu, Nepal<br>
+                    📧 Email: fruits@empire.com<br>
+                    📞 Phone: +977-9812345678<br>
+                    🕒 Working Hours: 9:00 AM – 8:00 PM (Daily)
+                </p>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p> © 2026 Fruits Empire. All Rights Reserved.</p>
+        <p> Freshness | Quality | Trust</p>
+    </footer>
+</body>
+
+</html>
